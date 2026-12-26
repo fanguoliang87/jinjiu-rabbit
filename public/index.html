@@ -31,19 +31,22 @@
       async function callGreeting() {
         try {
           const res = await fetch(`/api/greeting?name=${encodeURIComponent(input.value)}`);
+          if (!res.ok) throw new Error('no-api');
           const data = await res.json();
           result.textContent = data.message;
-        } catch (err) {
-          result.textContent = `调用失败：${err.message}`;
+        } catch {
+          result.textContent = '当前为静态托管预览，接口未启用（本地 npm start 可体验完整功能）';
         }
       }
 
       async function checkHealth() {
         try {
-          const data = await (await fetch('/api/health')).json();
+          const res = await fetch('/api/health');
+          if (!res.ok) throw new Error('no-api');
+          const data = await res.json();
           health.textContent = data.status;
         } catch {
-          health.textContent = '不可用';
+          health.textContent = '静态托管';
         }
       }
 
