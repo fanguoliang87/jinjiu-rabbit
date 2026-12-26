@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jinjiu-rabbit</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>jinjiu-rabbit</h1>
+      <p class="sub">最小可运行初始工程：静态页面 + JSON 接口 + 自动化测试 + CI</p>
+
+      <section class="demo">
+        <label for="name">输入名字，调用 /api/greeting</label>
+        <div class="row">
+          <input id="name" value="jinjiu" autocomplete="off" />
+          <button id="send" type="button">调用</button>
+        </div>
+        <p id="result" class="result">等待调用…</p>
+      </section>
+
+      <p class="status">服务状态：<span id="health">检查中…</span></p>
+    </main>
+
+    <script>
+      const result = document.getElementById('result');
+      const health = document.getElementById('health');
+      const input = document.getElementById('name');
+
+      async function callGreeting() {
+        try {
+          const res = await fetch(`/api/greeting?name=${encodeURIComponent(input.value)}`);
+          const data = await res.json();
+          result.textContent = data.message;
+        } catch (err) {
+          result.textContent = `调用失败：${err.message}`;
+        }
+      }
+
+      async function checkHealth() {
+        try {
+          const data = await (await fetch('/api/health')).json();
+          health.textContent = data.status;
+        } catch {
+          health.textContent = '不可用';
+        }
+      }
+
+      document.getElementById('send').addEventListener('click', callGreeting);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') callGreeting();
+      });
+
+      checkHealth();
+    </script>
+  </body>
+</html>
