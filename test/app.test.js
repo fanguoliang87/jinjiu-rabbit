@@ -19,7 +19,7 @@ test('GET /api/health 返回 ok', async (t) => {
   assert.deepEqual(await res.json(), { status: 'ok', service: 'jinjiu-rabbit' });
 });
 
-test('GET / 返回首页 HTML', async (t) => {
+test('GET / 返回指向 public/ 的入口页', async (t) => {
   const { server, base } = await startServer();
   t.after(() => server.close());
 
@@ -28,6 +28,18 @@ test('GET / 返回首页 HTML', async (t) => {
   assert.match(res.headers.get('content-type'), /text\/html/);
   const html = await res.text();
   assert.match(html, /jinjiu-rabbit/);
+  assert.match(html, /url=public\//);
+});
+
+test('GET /public/ 返回应用页面', async (t) => {
+  const { server, base } = await startServer();
+  t.after(() => server.close());
+
+  const res = await fetch(`${base}/public/`);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /jinjiu-rabbit/);
+  assert.match(html, /href="style.css"/);
 });
 
 test('GET /api/greeting 支持 name 参数与默认值', async (t) => {

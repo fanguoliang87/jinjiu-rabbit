@@ -47,4 +47,9 @@ CI 在 push 到 `main` 或提交 PR 时触发：安装 Node 20、`npm ci`、`npm
 
 ## 部署说明
 
-`public/` 是纯静态目录，可直接放到任意静态托管（子路径也可用）。如果要开启 GitHub Pages，需要在仓库 Settings → Pages 中手动启用（当前推送用的 token 没有仓库管理权限）。
+GitHub Pages 的发布目录是仓库根目录，根目录的 `index.html` 是入口页，会自动跳到 `public/` 下的应用页面：
+
+- 短地址：https://fanguoliang87.github.io/jinjiu-rabbit/
+- 应用页面：https://fanguoliang87.github.io/jinjiu-rabbit/public/
+
+本地运行时 `GET /` 同样返回入口页，`GET /public/` 返回应用页面，行为与线上一致。
